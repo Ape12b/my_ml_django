@@ -19,12 +19,18 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'gc6knh4*!e(!&mhy+bq-4q8(sj%+xawti-a^5&!tyflu2io!li'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+if not SECRET_KEY.strip():
+    raise RuntimeError("DJANGO_SECRET_KEY must not be empty.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '').strip() == '1'
 
-ALLOWED_HOSTS = ['.replit.dev']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
+    if host.strip()
+]
 
 # Application definition
 
