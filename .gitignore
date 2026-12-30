@@ -1,0 +1,10 @@
+# Local secrets and generated development data
+.env
+.env.*
+!.env.example
+*.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
